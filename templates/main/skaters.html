@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Фігуристи</title>
+</head>
+<body>
+    <h1>Фігуристи</h1>
+
+    {% for skater in skaters %}
+        <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; max-width: 400px;">
+            <h2>{{ skater }}</h2>
+            {% if skater.photo %}
+                <img src="{{ skater.photo.url }}" alt="{{ skater }}" style="max-width: 300px;">
+            {% endif %}
+            {% if skater.achievements %}
+                <p><strong>Досягнення:</strong> {{ skater.achievements }}</p>
+            {% endif %}
+            {% if skater.description %}
+                <p>{{ skater.description }}</p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>Фігуристів поки немає.</p>
+    {% endfor %}
+</body>
+</html>
